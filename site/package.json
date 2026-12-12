@@ -1,0 +1,1 @@
+{"private":true,"scripts":{"build":"node build.cjs"},"dependencies":{"katex":"0.19.1"}}
