@@ -1,0 +1,77 @@
+version: "v0.4"
+project:
+  name: "PiTower: Schanuel implies that the fourth tower of π is not an integer"
+  description: >-
+    Assuming the complex form of Schanuel’s conjecture, no integer is equal to
+    π raised to the power π raised to the power π raised to the power π,
+    with exponents grouped from the right. The Lean proof establishes algebraic
+    independence of log π and each finite initial segment of the towers and
+    specializes the resulting transcendence statement to height four.
+    Comparator checks the conditional non-integrality statement.
+  authors: ["Kuber Mehta"]
+  responsible_maintainers: ["Kuber Mehta"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11J81"]
+sources:
+  - title: "PiTower: Algebraic independence of finite towers of π from Schanuel’s conjecture in Lean 4"
+    authors: ["Kuber Mehta"]
+    id: "https://doi.org/10.5281/zenodo.25136611"
+    type: formalization
+    relationship: adapts
+    license: Apache-2.0
+    note: "Port of the conditional proof in v1.0.0 to the module system and Palomar toolchain."
+  - title: "Formal Conjectures, Wikipedia/Transcendental.lean"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/80b5e122847483703fb0590189ef3d101a9f1f76/FormalConjectures/Wikipedia/Transcendental.lean"
+    type: formalization
+    relationship: adapts
+    note: "The conclusion follows the existing height-four question. This version adds Schanuel as an explicit hypothesis."
+  - title: "Schanuel’s conjecture"
+    authors: ["OpenAI"]
+    id: "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/Schanuel.lean"
+    type: formalization
+    relationship: background
+    note: "Motivated the project and supplied the formulation of the bound. No upstream proof is imported."
+related_formalizations:
+  - id: "https://github.com/Kuberwastaken/pitower/blob/10c5889ef06f422f64ee773e664cb78dab15e645/PiTower.lean"
+    relationship: adapts
+    note: "The original theorem accepts an arbitrary integer. The wrapper rules out an existential witness."
+status:
+  scope: >-
+    One implication with a universally quantified complex Schanuel hypothesis,
+    covering all finite rationally linearly independent tuples, including the empty tuple.
+    The conclusion excludes all integers, including zero and negative integers.
+    There is no proof of Schanuel in this development.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Fable 5.2"]
+      tool_setup: "Initial Lean proof development, model attribution supplied by the maintainer."
+    - method: agent
+      models: ["OpenAI Codex"]
+      tool_setup: "Review, arbitrary finite selections, Lean port, statement matching, build checks and submission preparation."
+  notes: >-
+    Kuber Mehta directed the project and supplied the initial Lean file and notes.
+    The formalization was AI-assisted. The mathematical deduction is classical.
+    No independent human proof review is claimed.
+fidelity:
+  divergences: >-
+    Unlike the original open question, the theorem assumes Schanuel.
+    Powers are real, π is Real.pi, and integers are coerced into the reals.
+    The comparison excludes the optional OpenAI bridge and the numerical illustrations.
+review:
+  status: self-assessed
+  notes: "AI-assisted comparison with the source statements and Lean axiom checks. No peer review is claimed."
+alignment:
+  namespace: "Transcendental"
+  statements:
+    - source: "Formal Conjectures, Transcendental.pi_pow_pi_pow_pi_pow_pi_not_integer"
+      lean: "Transcendental.pi_pow_pi_pow_pi_pow_pi_not_integer.variants.of_schanuel"
+      module: Solution
+      status: proved
+      note: "The compared statement adds the full hypothesis of Schanuel.schanuel_conjecture."
+acknowledgements: "Lean, Mathlib, Bolton Bailey for the Formal Conjectures statement, and OpenAI for the Schanuel formulation."
