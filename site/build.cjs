@@ -27,4 +27,3 @@ for (const name of ['PiTower','PiTowerUnconditional']){
   put(file+'.html','<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+file+' · PiTower</title><link rel="stylesheet" href="katex.min.css"><link rel="stylesheet" href="paper.css"><main class="source"><nav><a href="./">← Paper</a><a href="'+file+'" download>Download</a><a href="'+repo+'/blob/main/'+file+'">GitHub ↗</a></nav><h2>'+file+'</h2><p>'+(name==='PiTower'?'The checked implication, assuming Schanuel.':'Optional upstream import. Signature tested only.')+'</p><pre>'+lines+'</pre></main></html>')
 }
 put('index.html',read('paper.html').replace(/\$([^$\n]+)\$/g,(_,tex)=>math(tex)).replaceAll('@repo',repo))
-

@@ -32,4 +32,3 @@ jobs:
         shell: bash
       - if: matrix.toolchain == 'upstream-signature'
         run: bash tools/test_signature.sh
-

@@ -50,4 +50,3 @@ for(const [id,update] of [['scale',draw],['diagram',stage]]){
   })
 }
 draw(4)
-

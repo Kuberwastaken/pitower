@@ -59,4 +59,3 @@ For the real import, use a large Linux host with ample memory and disk. Review [
 Kuber Mehta · 13 December 2026 (India). To the best of my knowledge, I claim priority for the first public Lean 4 formalization of this joint independence deduction for log π and the entire family of finite π towers from Schanuel. Earlier formalizations may exist. The mathematical deduction is classical. For prior work see [*Schanuel’s Conjecture and the Transcendence of Power Towers* (2021)](https://doi.org/10.3390/math9070717). Credit for the upstream proof claim belongs to OpenAI.
 
 [Apache 2.0](LICENSE) · Cite the [versioned release](https://github.com/Kuberwastaken/pitower/releases) using [CITATION.cff](CITATION.cff).
-

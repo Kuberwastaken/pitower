@@ -3,7 +3,7 @@ message: "Please cite the archived version of PiTower used in your work."
 title: "PiTower: Algebraic independence of finite towers of π from Schanuel’s conjecture in Lean 4"
 type: software
 version: 1.0.0
-date-released: 2026-12-13
+date-released: "2026-12-13"
 authors:
   - family-names: Mehta
     given-names: Kuber
