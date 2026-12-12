@@ -1,0 +1,21 @@
+name: Tower statement
+on:
+  push:
+    branches: [palomar/pi-tower]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - run: curl -fsSL https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain none
+      - run: echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - shell: bash
+        run: |
+          lake exe cache get $(awk '/^public import Mathlib/{print $3}' PiTower.lean)
+          lake build Challenge Solution
+          echo 'import Solution' > "$RUNNER_TEMP/Audit.lean"
+          echo '#print axioms Transcendental.pi_pow_pi_pow_pi_pow_pi_not_integer.variants.of_schanuel' >> "$RUNNER_TEMP/Audit.lean"
+          lake env lean "$RUNNER_TEMP/Audit.lean" | tee report.txt
+          python3 tools/check_axioms.py "$RUNNER_TEMP/Audit.lean" report.txt

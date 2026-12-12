@@ -1,3 +1,5 @@
+module
+
 /-
 Is π^π^π^π an integer?  Not if Schanuel's conjecture holds.
 
@@ -18,12 +20,14 @@ to be algebraically independent.
 
 Checked with Lean 4.33.1 + Mathlib 0df444a.  Axioms: propext, Classical.choice, Quot.sound.
 -/
-import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Analysis.Real.Pi.Bounds
-import Mathlib.Analysis.Real.Pi.Irrational
+public import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
+public import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import Mathlib.Analysis.Real.Pi.Irrational
+
+@[expose] public section
 
 open Real MvPolynomial
 
@@ -240,9 +244,3 @@ theorem algebraicIndependent_selection (hS : Schanuel) {m : ℕ} (f : Fin m → 
   exact (algebraicIndependent_G_real hS n).comp g hg
 
 end PiTower
-
-#print axioms PiTower.algebraicIndependent_G
-#print axioms PiTower.transcendental_pi_pow_pi_pow_pi_pow_pi
-#print axioms PiTower.pi_pow_pi_pow_pi_pow_pi_ne_int
-#print axioms PiTower.algebraicIndependent_five
-#print axioms PiTower.algebraicIndependent_selection
