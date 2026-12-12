@@ -6,6 +6,8 @@ $$\log\pi,\quad \pi,\quad \pi^\pi,\quad \pi^{\pi^\pi},\quad \pi^{\pi^{\pi^\pi}},
 
 [Read the illustrated proof](https://kuber.studio/pitower/) · [Lean source](PiTower.lean) · [OpenAI bridge](PiTowerUnconditional.lean) · [Build logs](https://github.com/Kuberwastaken/pitower/actions/workflows/lean.yml) · [Citation](CITATION.cff)
 
+The fourth tower has **666,262,452,970,848,504** digits before the decimal point and starts with **9080222455**. Run `python3 tools/digits.py` to reproduce the bounds independently of Lean and Schanuel.
+
 ### What Lean checks
 
 [PiTower.lean](PiTower.lean) takes Schanuel as an explicit argument. The theorem is an implication. Its proof does not require importing OpenAI’s library.
@@ -57,3 +59,4 @@ For the real import, use a large Linux host with ample memory and disk. Review [
 Kuber Mehta · 13 December 2026 (India). To the best of my knowledge, I claim priority for the first public Lean 4 formalization of this joint independence deduction for log π and the entire family of finite π towers from Schanuel. Earlier formalizations may exist. The mathematical deduction is classical. For prior work see [*Schanuel’s Conjecture and the Transcendence of Power Towers* (2021)](https://doi.org/10.3390/math9070717). Credit for the upstream proof claim belongs to OpenAI.
 
 [Apache 2.0](LICENSE) · Cite the [versioned release](https://github.com/Kuberwastaken/pitower/releases) using [CITATION.cff](CITATION.cff).
+
