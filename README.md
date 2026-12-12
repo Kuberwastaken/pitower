@@ -4,6 +4,8 @@
 
 $$\log\pi,\quad \pi,\quad \pi^\pi,\quad \pi^{\pi^\pi},\quad \pi^{\pi^{\pi^\pi}},\quad\ldots$$
 
+[Zenodo v1.0.0 · 10.5281/zenodo.25136611](https://doi.org/10.5281/zenodo.25136611)
+
 [Read the illustrated proof](https://kuber.studio/pitower/) · [Lean source](PiTower.lean) · [OpenAI bridge](PiTowerUnconditional.lean) · [Build logs](https://github.com/Kuberwastaken/pitower/actions/workflows/lean.yml) · [Citation](CITATION.cff)
 
 The fourth tower has **666,262,452,970,848,504** digits before the decimal point and starts with **9080222455**. Run `python3 tools/digits.py` to reproduce the bounds independently of Lean and Schanuel.
