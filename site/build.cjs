@@ -8,6 +8,7 @@ for(const font of fs.readdirSync(pkg+'dist/fonts').filter(x=>x.endsWith('.woff2'
 put('katex.min.css',read(pkg+'dist/katex.min.css').replace(/,url\([^)]*\.woff\).*?format\(\x22?truetype\x22?\)/g,''))
 put('KaTeX-LICENSE.txt',read(pkg+'LICENSE'))
 for(const path of ['paper.css','figures.js','og.png']) fs.copyFileSync(path,'dist/'+path)
+fs.copyFileSync('og.png','dist/pi-tower.png')
 const escape = s => s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 const math = s => katex.renderToString(s,{strict:'error'})
 const repo = 'https://github.com/Kuberwastaken/pitower'
