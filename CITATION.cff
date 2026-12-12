@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "Please cite the archived version of PiTower used in your work."
+title: "PiTower: Algebraic independence of finite towers of π from Schanuel’s conjecture in Lean 4"
+type: software
+version: 1.0.0
+date-released: 2026-12-13
+authors:
+  - family-names: Mehta
+    given-names: Kuber
+    alias: Kuberwastaken
+repository-code: "https://github.com/Kuberwastaken/pitower"
+url: "https://kuber.studio/pitower/"
+license: Apache-2.0
+abstract: >-
+  A Lean 4 proof that Schanuel's conjecture implies joint algebraic independence
+  over the rationals of log π and all finite right-associated power towers of π.
+  In particular the height-four tower cannot be an integer. A separate bridge
+  targets OpenAI's Schanuel theorem. The full upstream build remains unaudited here.
+keywords:
+  - Lean 4
+  - formal verification
+  - transcendence
+  - Schanuel's conjecture
+  - power towers
+references:
+  - type: software
+    title: "openai/math"
+    authors:
+      - name: OpenAI
+    repository-code: "https://github.com/openai/math"
+    commit: "0a7d702ba75db81ba09de7600adeefcd637588c1"
