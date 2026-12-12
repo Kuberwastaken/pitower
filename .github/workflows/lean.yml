@@ -1,0 +1,19 @@
+name: Lean
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  implication:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: curl -fsSL https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain none
+      - run: echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - run: |
+          export MATHLIB_NO_CACHE_ON_UPDATE=1
+          lake update
+          lake exe cache get $(awk '/^import /{print $2}' PiTower.lean)
+          lake build PiTower
+          lake env lean PiTower.lean | tee result.txt
+          python3 tools/check_axioms.py PiTower.lean result.txt
+        shell: bash
