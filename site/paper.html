@@ -31,6 +31,10 @@
 </header>
 <section class="abstract"><h3>Abstract</h3>
 <p>Assuming Schanuel’s conjecture, the answer is <em>no</em>. In fact, every finite tower of $\pi$ is transcendental. We formalize a stronger statement in Lean 4. Together with $\log\pi$, the towers satisfy no nontrivial polynomial relation over the rationals.</p></section>
+<figure class="film">
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/BdHFLfv-ThQ?playsinline=1" title="Stand-up Maths — Why π^π^π^π could be an integer (for all we know!)" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<figcaption>Matt Parker on the fourth π, <a href="https://www.youtube.com/watch?v=BdHFLfv-ThQ"><i>Stand-up Maths</i></a>, 27 February 2021.</figcaption>
+</figure>
 <h2>1 &ensp;Two decimal places</h2>
 <p>On 3 May 2013, <a href="https://twitter.com/sigfpe/status/330415672549068800">Dan Piponi challenged his Twitter followers</a> to prove that the tower in the title isn’t an integer. Take away the top $\pi$ and a calculator will oblige. The last three digits before the decimal point are $435$. The next six are $297449$.</p>
 <p>When <a href="https://twitter.com/thomasfbloom/status/1346207600531144704">Thomas Bloom revived the question</a> in January 2021, <a href="https://twitter.com/wtgowers/status/1346212151581700096">Timothy Gowers</a> recalled his first thought. “Why can’t we just work it out to a couple of decimal places?”</p>
@@ -45,7 +49,7 @@
 </svg>
 <figcaption aria-live="polite"><b>Figure 1.</b> <span id="caption">At height four, the leading digits are easy to find. The ribbon skips the remaining integer digits. The fractional part is out of view.</span></figcaption>
 </figure>
-<p>Matt Parker captured the uncertainty in the title of his February 2021 <i>Stand-up Maths</i> video, <a href="https://www.youtube.com/watch?v=BdHFLfv-ThQ"><i>Why π^π^π^π could be an integer (for all we know!)</i></a>. In January 2024, Manon Bischoff <a href="https://www.scientificamerican.com/article/a-wild-claim-about-the-powers-of-pi-creates-a-transcendental-mystery/">traced the story back to Piponi</a> in <i>Scientific American</i>.</p>
+<p>Three years after Parker’s video, Manon Bischoff <a href="https://www.scientificamerican.com/article/a-wild-claim-about-the-powers-of-pi-creates-a-transcendental-mystery/">traced the story back to Piponi</a> in <i>Scientific American</i>.</p>
 <p>The catch is getting to the decimal point in the first place. Read the tower from the top down. The second tower is about $36.46$. The third has nineteen digits before the point. One more step takes us to</p>
 <div class="eq">$\pi^{\pi^{\pi^\pi}}\approx 9.080222455\times10^{666\,262\,452\,970\,848\,503}.$</div>
 <p>There is a cheap way to get that exponent. Take a base-ten logarithm. The result is the third tower times $\log_{10}\pi$, so even a <a href="@repo/blob/main/tools/digits.py">short interval calculation</a> gives the length of the integer part. But rounding at the displayed precision puts an enormous number of consecutive integers in the same interval. To exclude every integer by direct approximation, we would need an interval narrow enough to fit between two of them.</p>
