@@ -20,6 +20,10 @@
 </header>
 <section class="abstract"><h3>Abstract</h3>
 <p>Assuming Schanuel’s conjecture, the answer is <em>no</em>. In fact, every finite tower of $\pi$ is transcendental. We formalize a stronger statement in Lean 4. Together with $\log\pi$, the towers satisfy no nontrivial polynomial relation over the rationals.</p></section>
+<h2>1 &ensp;Two decimal places</h2>
+<p>On 3 May 2013, <a href="https://twitter.com/sigfpe/status/330415672549068800">Dan Piponi challenged his Twitter followers</a> to prove that the tower in the title isn’t an integer. Take away the top $\pi$ and a calculator will oblige. The last three digits before the decimal point are $435$. The next six are $297449$.</p>
+<p>When <a href="https://twitter.com/thomasfbloom/status/1346207600531144704">Thomas Bloom revived the question</a> in January 2021, <a href="https://twitter.com/wtgowers/status/1346212151581700096">Timothy Gowers</a> recalled his first thought. “Why can’t we just work it out to a couple of decimal places?”</p>
+<p>Try height three below. Then put the fourth $\pi$ back.</p>
 <figure id="scale">
 <div class="controls">Height <button>1</button><button>2</button><button>3</button><button aria-pressed="true">4</button></div>
 <svg viewBox="0 0 680 192" aria-hidden="true">
@@ -30,8 +34,8 @@
 </svg>
 <figcaption aria-live="polite"><b>Figure 1.</b> <span id="caption">At height four, the leading digits are easy to find. The ribbon skips the remaining integer digits. The fractional part is out of view.</span></figcaption>
 </figure>
-<h2>1 &ensp;The distant decimal point</h2>
-<p>Read the tower from the top down. Start with $\pi$, raise $\pi$ to that power, then repeat. The second tower is about $36.46$. The third already has nineteen digits before the decimal point. One more step takes us to</p>
+<p>Matt Parker captured the uncertainty in the title of his February 2021 <i>Stand-up Maths</i> video, <a href="https://www.youtube.com/watch?v=BdHFLfv-ThQ"><i>Why π^π^π^π could be an integer (for all we know!)</i></a>. In January 2024, Manon Bischoff <a href="https://www.scientificamerican.com/article/a-wild-claim-about-the-powers-of-pi-creates-a-transcendental-mystery/">traced the story back to Piponi</a> in <i>Scientific American</i>.</p>
+<p>The catch is getting to the decimal point in the first place. Read the tower from the top down. The second tower is about $36.46$. The third has nineteen digits before the point. One more step takes us to</p>
 <div class="eq">$\pi^{\pi^{\pi^\pi}}\approx 9.080222455\times10^{666\,262\,452\,970\,848\,503}.$</div>
 <p>There is a cheap way to get that exponent. Take a base-ten logarithm. The result is the third tower times $\log_{10}\pi$, so even a <a href="@repo/blob/main/tools/digits.py">short interval calculation</a> gives the length of the integer part. But rounding at the displayed precision puts an enormous number of consecutive integers in the same interval. To exclude every integer by direct approximation, we would need an interval narrow enough to fit between two of them.</p>
 <p>Nor does the transcendence of $\pi$ settle the question by itself. Exponentiation can erase transcendence entirely. For instance, $e^{i\pi}=-1$. That very identity will give us the extra equation we need.</p>
@@ -62,7 +66,8 @@
 <p>The first inequality is Schanuel’s. The second counts the real generators. A polynomial relation among them would lower that upper bound by at least one. So they are algebraically independent, completing the induction. <span style="float:right">□</span></p>
 <p><b>Corollary.</b> Take $n=3$. If the fourth tower were an integer $k$, the polynomial $X-k$ would vanish there. Even this one-variable relation is impossible. The proof tells us nothing about how <em>close</em> the tower is to an integer.</p>
 <h2 id="lean">4 &ensp;The formal record</h2>
-<p>OpenAI’s 12 December release [1] supplies a proposed proof of the exact statement used in Step 2. The deduction above can be checked independently of that library.</p>
+<p>In August 2025, <a href="https://github.com/google-deepmind/formal-conjectures/pull/607">Bolton Bailey added two statements</a> to Google DeepMind’s <i>Formal Conjectures</i> project, citing Parker’s video. One asks whether the fourth tower is transcendental. The other asks Piponi’s original question. Both entered Lean as open conjectures.</p>
+<p>OpenAI’s 12 December 2026 release [1] supplies a proposed proof of the exact statement used in Step 2. PiTower proves that this one bound settles both questions at every finite height. The deduction can be checked independently of OpenAI’s library.</p>
 <dl>
 <dt><a href="PiTower.lean.html">PiTower.lean</a> &ensp;·&ensp; Checked implication</dt>
 <dd>Read the <a href="PiTower.lean.html#step">field argument</a>, <a href="PiTower.lean.html#algebraicIndependent_G">induction</a>, <a href="PiTower.lean.html#pi_pow_pi_pow_pi_pow_pi_ne_int">integer corollary</a> or <a href="PiTower.lean.html#algebraicIndependent_selection">arbitrary finite selection</a>. Schanuel appears explicitly as an argument.</dd>
