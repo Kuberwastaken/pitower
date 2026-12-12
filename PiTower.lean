@@ -227,9 +227,22 @@ theorem algebraicIndependent_five (hS : Schanuel) :
   ext i
   fin_cases i <;> simp [G, tow]
 
+/-- Select any finite list of distinct indices, in any order. Index zero gives log π,
+and index h > 0 gives the tower of height h. -/
+theorem algebraicIndependent_selection (hS : Schanuel) {m : ℕ} (f : Fin m → ℕ)
+    (hf : Function.Injective f) : AlgebraicIndependent ℚ (G ∘ f) := by
+  let n := Finset.univ.sup f
+  let g : Fin m → Fin (n + 2) := fun j =>
+    ⟨f j, by
+      have h : f j ≤ n := Finset.le_sup (f := f) (Finset.mem_univ j)
+      omega⟩
+  have hg : Function.Injective g := fun _ _ h => hf (congrArg Fin.val h)
+  exact (algebraicIndependent_G_real hS n).comp g hg
+
 end PiTower
 
 #print axioms PiTower.algebraicIndependent_G
 #print axioms PiTower.transcendental_pi_pow_pi_pow_pi_pow_pi
 #print axioms PiTower.pi_pow_pi_pow_pi_pow_pi_ne_int
 #print axioms PiTower.algebraicIndependent_five
+#print axioms PiTower.algebraicIndependent_selection

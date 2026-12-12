@@ -36,6 +36,11 @@ theorem algebraicIndependent_G_real (n : ℕ) :
     AlgebraicIndependent ℚ (fun i : Fin (n + 2) => PiTower.G i) :=
   PiTower.algebraicIndependent_G_real schanuel n
 
+/-- Arbitrary distinct selections from log π and the towers. -/
+theorem algebraicIndependent_selection {m : ℕ} (f : Fin m → ℕ) (hf : Function.Injective f) :
+    AlgebraicIndependent ℚ (PiTower.G ∘ f) :=
+  PiTower.algebraicIndependent_selection schanuel f hf
+
 end PiTower.Unconditional
 
 #print axioms PiTower.Unconditional.algebraicIndependent_G_real
@@ -44,4 +49,4 @@ end PiTower.Unconditional
 #print axioms PiTower.Unconditional.transcendental_pi_pow_pi_pow_pi_pow_pi
 #print axioms PiTower.Unconditional.transcendental_tow
 #print axioms PiTower.Unconditional.algebraicIndependent_five
-
+#print axioms PiTower.Unconditional.algebraicIndependent_selection
